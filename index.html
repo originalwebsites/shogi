@@ -245,7 +245,7 @@ function simulateMove(fx, fy, tx, ty, owner) {
     const nextBoard = board.map(row => [...row]);
     nextBoard[ty][tx] = nextBoard[fy][fx];
     nextBoard[fy][fx] = null;
-    return true;
+    return !isCheck(owner, nextBoard);
 }
 
 function handleClick(x, y) {
